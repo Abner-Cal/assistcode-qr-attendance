@@ -1,0 +1,6 @@
+flask
+opencv-python
+pyzbar
+requests
+pyserial
+openpyxl

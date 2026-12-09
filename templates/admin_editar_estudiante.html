@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Editar Estudiante{% endblock %}
+{% block contenido %}
+    <h1>Editar Estudiante</h1>
+    <div class="caja" style="max-width: 420px;">
+        <h2>ID {{ est.clave }}</h2>
+        <form method="POST" action="/admin/estudiantes/editar/{{ est.clave }}">
+            <label>Nombre</label>
+            <input type="text" name="nombre" value="{{ est.nombre }}" required>
+
+            <label>Apellido</label>
+            <input type="text" name="apellido" value="{{ est.apellido }}" required>
+
+            <label>Grado</label>
+            <input type="text" name="grado" value="{{ est.grado }}" required>
+
+            <label>Carrera</label>
+            <input type="text" name="carrera" value="{{ est.carrera or '' }}">
+
+            <button type="submit">Guardar cambios</button>
+        </form>
+        <p style="margin-top: 18px;"><a href="/admin/estudiantes">← Volver al panel</a></p>
+    </div>
+{% endblock %}

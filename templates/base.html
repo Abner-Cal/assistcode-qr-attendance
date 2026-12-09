@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}Sistema de Asistencia{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        :root {
+            --bg-dark: #0A0F2C;
+            --bg-dark-2: #121a42;
+            --primario: #1D4ED8;
+            --celeste: #38BDF8;
+            --verde: #22C55E;
+            --fondo-claro: #F8FAFC;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--fondo-claro);
+            color: #1a2333;
+        }
+
+        /* --- Barra lateral --- */
+        .sidebar {
+            width: 240px;
+            background: linear-gradient(180deg, var(--bg-dark), var(--bg-dark-2));
+            color: #c9d6f0;
+            position: fixed;
+            top: 0; left: 0;
+            height: 100vh;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 24px rgba(10, 15, 44, 0.35);
+        }
+        .sidebar-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 16.5px;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 42px;
+            color: #fff;
+        }
+        .sidebar-logo .marca {
+            width: 36px; height: 36px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--celeste), var(--primario));
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--bg-dark);
+            flex-shrink: 0;
+        }
+        .sidebar-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: #5c6d95;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            padding-left: 4px;
+        }
+        nav.sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            color: #9fb0d1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            border-left: 3px solid transparent;
+            transition: all 0.15s;
+        }
+        nav.sidebar-nav a .icono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        nav.sidebar-nav a:hover {
+            background: rgba(56, 189, 248, 0.08);
+            color: #fff;
+        }
+        nav.sidebar-nav a.activo {
+            background: rgba(56, 189, 248, 0.12);
+            color: #fff;
+            border-left: 3px solid var(--celeste);
+        }
+        .sidebar-footer {
+            margin-top: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            color: #465073;
+            padding-left: 4px;
+            line-height: 1.6;
+        }
+
+        /* --- Contenido --- */
+        .contenido-wrap {
+            margin-left: 240px;
+            flex: 1;
+            min-height: 100vh;
+        }
+        .topbar {
+            background: white;
+            padding: 20px 42px;
+            border-bottom: 1px solid #e2e6ea;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+        .breadcrumb {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+            color: #8291ad;
+        }
+        .breadcrumb strong { color: var(--primario); font-weight: 600; }
+
+        main {
+            padding: 32px 42px 60px;
+            max-width: 1140px;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--bg-dark);
+            font-size: 27px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        h1::before {
+            content: "";
+            width: 5px; height: 26px;
+            background: linear-gradient(180deg, var(--celeste), var(--primario));
+            border-radius: 3px;
+            display: inline-block;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--bg-dark);
+            font-size: 16.5px;
+            font-weight: 700;
+        }
+
+        .caja {
+            background-color: white;
+            padding: 26px 26px 22px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 14px rgba(10, 15, 44, 0.08);
+            border: 1px solid #e7ebf1;
+            position: relative;
+            overflow: hidden;
+        }
+        .caja::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primario), var(--celeste));
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 13px 15px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 14px;
+        }
+        th {
+            background-color: var(--bg-dark);
+            color: #cfe0f7;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11.5px;
+            letter-spacing: 0.7px;
+        }
+        th:first-child { border-top-left-radius: 6px; }
+        th:last-child { border-top-right-radius: 6px; }
+        td { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #2c374a; }
+        tr:hover { background-color: #f2f8fd; }
+
+        label {
+            display: block;
+            margin-top: 13px;
+            font-weight: 600;
+            font-size: 12.5px;
+            letter-spacing: 0.2px;
+            color: #5a6a87;
+            text-transform: uppercase;
+        }
+        input, select {
+            padding: 10px 12px;
+            width: 100%;
+            max-width: 320px;
+            margin-top: 6px;
+            border: 1.5px solid #dbe2ec;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--fondo-claro);
+            color: #1a2333;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--celeste);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
+            background-color: white;
+        }
+
+        button {
+            margin-top: 17px;
+            padding: 10px 22px;
+            background: linear-gradient(135deg, var(--primario), #1638a8);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: transform 0.1s, box-shadow 0.15s;
+        }
+        button:hover {
+            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-eliminar { background: linear-gradient(135deg, #b03a3a, #8f2d2d); }
+        .btn-eliminar:hover { box-shadow: 0 4px 14px rgba(176, 58, 58, 0.35); }
+        .btn-editar { background: linear-gradient(135deg, var(--celeste), #1fa8ea); color: var(--bg-dark); }
+        .btn-editar:hover { box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35); }
+
+        .acciones a, .acciones button {
+            display: inline-block;
+            margin-right: 6px;
+            margin-top: 0;
+            padding: 7px 13px;
+            font-size: 12.5px;
+            text-decoration: none;
+            color: white;
+            border-radius: 6px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .filtros { display: flex; gap: 25px; align-items: flex-end; flex-wrap: wrap; }
+
+        .mensaje {
+            padding: 13px 17px;
+            background-color: #e6f9ec;
+            color: #15803d;
+            margin-bottom: 22px;
+            border-radius: 8px;
+            border-left: 4px solid var(--verde);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .mensaje-error {
+            background-color: #fbeaea;
+            color: #8f2d2d;
+            border-left: 4px solid #b03a3a;
+        }
+
+        .contador {
+            display: inline-block;
+            margin-bottom: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 12.5px;
+            color: var(--primario);
+            background: rgba(29, 78, 216, 0.08);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span class="marca">QR</span>
+            Asistencia
+        </div>
+
+        <div class="sidebar-eyebrow">Navegación</div>
+        <nav class="sidebar-nav">
+            <a href="/admin/estudiantes" class="{% if request.path.startswith('/admin/estudiantes') %}activo{% endif %}">
+                <span class="icono">▤</span> Estudiantes
+            </a>
+            <a href="/registros" class="{% if request.path == '/registros' %}activo{% endif %}">
+                <span class="icono">▥</span> Asistencia
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            SISTEMA-QR · v1.0<br>
+            Proyecto de electrónica
+        </div>
+    </aside>
+
+    <div class="contenido-wrap">
+        <div class="topbar">
+            <div class="breadcrumb">Inicio · <strong>{{ self.titulo() }}</strong></div>
+        </div>
+        <main>
+            {% block contenido %}{% endblock %}
+        </main>
+    </div>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

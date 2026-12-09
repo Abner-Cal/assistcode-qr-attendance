@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block titulo %}Registros de Asistencia{% endblock %}
+{% block contenido %}
+    <h1>Registros de Asistencia</h1>
+
+    {% if mensaje %}
+    <div class="mensaje {% if error %}mensaje-error{% endif %}">{{ mensaje }}</div>
+    {% endif %}
+
+    <div class="caja">
+        <h2>Filtrar registros</h2>
+        <form method="GET" action="/registros" class="filtros">
+            <div>
+                <label>Fecha</label>
+                <input type="date" name="fecha" value="{{ fecha_filtro }}">
+            </div>
+            <div>
+                <label>Grado</label>
+                <select name="grado">
+                    <option value="">Todos</option>
+                    {% for g in grados_disponibles %}
+                    <option value="{{ g }}" {% if g == grado_filtro %}selected{% endif %}>{{ g }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label>Carrera</label>
+                <select name="carrera">
+                    <option value="">Todas</option>
+                    {% for c in carreras_disponibles %}
+                    <option value="{{ c }}" {% if c == carrera_filtro %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <button type="submit">Filtrar</button>
+            </div>
+            {% if fecha_filtro or grado_filtro or carrera_filtro %}
+            <div>
+                <a href="/registros" style="display:inline-block; margin-top:17px; font-size:13px; color:#5a6a87;">Quitar filtros</a>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+
+    <span class="contador">{{ asistencias|length }} registros</span>
+
+    <div class="caja">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <a href="/admin/asistencias/exportar?fecha={{ fecha_filtro }}&grado={{ grado_filtro }}&carrera={{ carrera_filtro }}">
+                <button type="button" style="margin-top:0; background: linear-gradient(135deg, #22C55E, #16a34a);">
+                    Descargar Excel (según filtros)
+                </button>
+            </a>
+
+            <div style="display: flex; gap: 10px;">
+                <form method="POST" action="/admin/asistencias/eliminar_hoy"
+                      onsubmit="return confirm('¿Eliminar todos los registros de HOY? Esto no se puede deshacer.');">
+                    <button type="submit" class="btn-eliminar" style="margin-top:0;">Eliminar registros de hoy</button>
+                </form>
+                <form method="POST" action="/admin/asistencias/eliminar_todas"
+                      onsubmit="return confirm('¿Eliminar TODOS los registros de asistencia, de todos los días? Esto no se puede deshacer.');">
+                    <button type="submit" class="btn-eliminar" style="margin-top:0;">Eliminar todos</button>
+                </form>
+            </div>
+        </div>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Grado</th>
+                <th>Carrera</th>
+                <th>Fecha y Hora</th>
+                <th>Acciones</th>
+            </tr>
+            {% for registro in asistencias %}
+            <tr>
+                <td>{{ registro.clave }}</td>
+                <td class="col-texto">{{ registro.nombre }}</td>
+                <td class="col-texto">{{ registro.apellido }}</td>
+                <td>{{ registro.grado }}</td>
+                <td>{{ registro.carrera }}</td>
+                <td>{{ registro.fecha_hora }}</td>
+                <td class="acciones">
+                    <form method="POST" action="/admin/asistencias/eliminar/{{ registro.id }}"
+                          onsubmit="return confirm('¿Eliminar este registro de {{ registro.nombre }} {{ registro.apellido }}?');">
+                        <button type="submit" class="btn-eliminar">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+{% endblock %}
